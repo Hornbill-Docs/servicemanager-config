@@ -12,7 +12,7 @@ This document describes some of the more commonly used settings. This is not a c
 * You must have the [Service Desk Admin role](/servicemanager-config/setup/service-manager-roles#administration-roles) or Hornbill Admin role to access the Service Manager settings.
 * Be familiar with how to use [Configuration](/esp-config/getting-started/using-configuration).
 
-## Accessing Application Settings
+## Accessing application settings
 
 1. Open Configuration using the cog at the bottom of the left-hand menu bar (or with CTRL+SHIFT+S on your keyboard).
 1. Select the down arrow next to *My Personal Settings*, then select **Service Manager**.
@@ -21,7 +21,7 @@ This document describes some of the more commonly used settings. This is not a c
 
 ## Using filters
 
-At the top of the settings list, there are some options available to help you find the  settings you are looking for.
+At the top of the settings list, there are some options available to help you find the settings you are looking for.
 
 ![Advanced Settings](/_books/servicemanager-config/advanced-tools-and-settings/images/include-advanced-settings.png)
 
@@ -40,7 +40,7 @@ The following setting can be used to automatically move an email into a folder o
 
 ### Email authorization
 
-An email can be sent to a user that is assigned an authorization task. To receive and process the email authorization, the user must be a full user (not a Basic user).
+An email can be sent to a user who is assigned an authorization task. To receive and process the email authorization, the user must be a full user (not a Basic user).
 
 `app.request.sendEmailToAuthorizers`
 
@@ -52,7 +52,7 @@ An email can be sent to a user that is assigned an authorization task. To receiv
 * When set to `ON`, an option to accept or reject the authorization is included as part of the authorization email.
 * Turning this setting to `OFF` removes the accept/reject option. The user will only have the option to click a link to view the authorization in Hornbill.
 
-### Email Request On-Hold Update to Customer
+### Email request on-hold update to customer
 
 An email can be sent to a customer of a request when their request is either [placed on-hold or taken off-hold](/servicemanager-user-guide/service-portfolio/requests/overview#substatus-and-on-hold).
 
@@ -72,7 +72,7 @@ An email can be sent to a customer of a request when their request is either [pl
 
 `guest.servicemanager.request.category.request.enforceLastItem`
 
-* The default setting for this is **OFF**
+* The default setting for this is **OFF**.
 * When this setting is **ON**, the last item in a branch must be selected.
 
 ## Portal settings
@@ -103,11 +103,11 @@ An email can be sent to a customer of a request when their request is either [pl
 
 * The default setting is `OFF`.
 * When the setting is `ON`, guests are able to cancel their service requests from within the Customer Portal.
-* The owner or team of the service request can receive an email, a Hornbill notification --- or both --- informing them of the cancellation.
-* Customers must be enabled to use this feature via the Portal Access option available in Organization > Details > Request tab.
+* The owner or team of the service request can receive an email, a Hornbill notification, or both, informing them of the cancellation.
+* Customers must be enabled to use this feature via the Portal Access option available in Company > Details > Requests section.
 
     **To enable this cancellation feature:**
-    1. When viewing the details of an organization, scroll down and expand the Requests section.
+    1. When viewing the details of a [company](/esp-user-guide/customers/companies), scroll down and expand the **Requests** section.
     1. At the top right, click **Portal Access**.
     1. In the Customer Portal Access dialog, toggle settings for portal users as needed.
 
@@ -115,7 +115,7 @@ An email can be sent to a customer of a request when their request is either [pl
 
 * The default is `OFF`.
 * When this setting is `OFF`, customers cannot see changes on the portals' requests lists, nor can they see any configured portal-visible change catalog items.
-* When this setting is `ON`, customers can see all new and historic change records in the request lists on the portals where they are the marked as the customer.
+* When this setting is `ON`, customers can see all new and historic change records in the request lists on the portals where they are marked as the customer.
 * When this setting is `ON`, customers have the option to see and use portal-visible change catalog items for their subscribed services.
 
 `guest.com.hornbill.servicemanager.showRespondByDate`
@@ -125,18 +125,18 @@ An email can be sent to a customer of a request when their request is either [pl
 
 `guest.com.hornbill.servicemanager.showResolveByDate`
 
-* The default is `OFF`
+* The default is `OFF`.
 * When this setting is `ON`, the resolve by date/time is displayed in the right-hand information box of a request when viewed by a user on the Employee Portal or a customer on the Customer Portal.
 
 `guest.app.selfService.requestCatalog.enabled`
 
 * The default is `OFF`.
-* When this setting is `ON` the Request Catalog view is available in the Employee Portal.
+* When this setting is `ON`, the Request Catalog view is available in the Employee Portal.
 
 `guest.app.selfService.requestCatalog.grouping`
 
-* The default is `Service`
-* Determines how catalog items are grouped in the left hand menu of the Employee Portal Request Catalog view. All Requests is always shown as the first option regardless of this setting.  Options include Service, ServiceCategory, and ServiceDomain.
+* The default is `Service`.
+* Determines how catalog items are grouped in the left-hand menu of the Employee Portal Request Catalog view. All Requests is always shown as the first option regardless of this setting. Options include Service, ServiceCategory, and ServiceDomain.
 
 `guest.app.selfService.requestCatalog.requestType.changeRequest`
 
@@ -146,7 +146,7 @@ An email can be sent to a customer of a request when their request is either [pl
 `guest.app.selfService.requestCatalog.requestType.incident`
 
 * The default setting for this is `ON`.
-* When set to `ON`, Incident catalog items are included in the Employee Portal Request Catalog view. Has no effect unless guest.app.selfService.requestCatalog.enabled is on.
+* When set to `ON`, Incident catalog items are included in the Employee Portal Request Catalog view. Has no effect unless **guest.app.selfService.requestCatalog.enabled** is on.
 
 `guest.app.selfService.requestCatalog.requestType.serviceRequest`
 
@@ -176,17 +176,17 @@ An email can be sent to a customer of a request when their request is either [pl
 **Show all requests for an external organization** `app.itsm.progressiveCapture.organizationDetails.allowOrgRequestsList`
 
 * The default setting for this is `OFF`.
-* When this setting is `ON`, the analyst viewing the [Organization Details form](/servicemanager-config/customize/service-manager-capture-forms#organization-details), can see the active requests for the organization in the right-hand panel.
+* When this setting is `ON`, the analyst viewing the [Organization Details form](/servicemanager-config/customize/service-manager-capture-forms#organization-details) can see the active requests for the organization in the right-hand panel.
 * The requests returned are active ones, and only the requests raised against services that the viewing user supports are displayed.
 
 ### Visibility of a request's *Questions* section
 
-The following settings influence how information from [customized forms](/esp-config/automation/customized-forms) in Intelligent Capture are made available within the *Questions* section of a request.
+The following settings influence how information from [customized forms](/esp-config/automation/customized-forms) in Intelligent Capture is made available within the *Questions* section of a request.
 
 **Hide unanswered questions in the Service Manager app** `app.request.questions.hideUnansweredQuestions`
 
 * The default setting for this is `OFF`.
-* Fields on a customized form in Intelligent Capture can be set specifying whether they require a value or if a value is optional. If a value is not required, a user can move on without providing a response.
+* Fields on a customized form in Intelligent Capture can be set to specify whether they require a value or if a value is optional. If a value is not required, a user can move on without providing a response.
 * When this setting is `ON`, any unanswered fields from custom forms used in Intelligent Capture will not be displayed in the *Questions* section of a request.
 
 **Hide unanswered questions on the Customer Portal** `guest.servicemanager.customer.request.questions.hideUnansweredQuestions`
@@ -209,7 +209,7 @@ The following settings influence how information from [customized forms](/esp-co
 
 * The default setting for this is `OFF`.
 * On a Customized Capture form, each field has an option to make it visible.
-* When this setting is `ON`, fields on customized forms that are not set to being visible are excluded from the *Questions* section of a request, when viewed from either the Customer or Employee Portal.
+* When this setting is `ON`, fields on customized forms that are not set to be visible are excluded from the *Questions* section of a request, when viewed from either the Customer or Employee Portal.
 * When this setting is `ON`, all questions are still visible on the *Questions* section when viewed in the Service Manager app.
 * When this setting is `ON`, all fields are still added to the `h_itsm_questions` table. This enables hidden questions with default values to still be utilized in a workflowBPM.
 
@@ -225,10 +225,10 @@ The following settings influence how information from [customized forms](/esp-co
 
 * The default setting for this is `ON`.
 * When this setting is `ON`, it is only possible to perform multi-select actions against requests of the same type. When selecting requests of different types, the multi-select action buttons are hidden.
-* When this setting is `OFF`, it is possible to perform multi-select actions against requests of any types.
+* When this setting is `OFF`, it is possible to perform multi-select actions against requests of any type.
 
     ::: note
-    When the multi-select restrictions are `OFF`, the supporting-teams logic is disabled on the Assign option on the request list, making it possible to assign requests to teams that are not listed as supporting the services requests are logged against.
+    When the multi-select restrictions are `OFF`, the supporting-teams logic is disabled on the Assign option on the request list, making it possible to assign requests to teams that are not listed as supporting the services that the requests are logged against.
     :::
 
 `webapp.view.ITSM.serviceDesk.requests.list.enableNoTeamAllUsers`
@@ -237,19 +237,19 @@ The following settings influence how information from [customized forms](/esp-co
 * When this setting is `ON`, it is possible for ANY Service Manager subscriber to see any requests that are not assigned to any team.
 * When this setting is `OFF`, it is only possible for Service Manager subscribers with the Service Desk Admin role to see any requests that are not assigned to any team.
 
-### Raise New Button
+### Raise New button
 
 The `Raise New` button can be configured to only show the Raise New option or just the list of request types. This also applies to the Raise New option on the [request form](/servicemanager-user-guide/service-portfolio/requests/overview).
 
 `app.request.raiseNew.hide`
 
 * The default setting is `OFF`.
-* When set to `On` the generic `Raise New` option will be hidden and the user will only have to option to select a specific request type.
+* When set to `ON`, the generic `Raise New` option will be hidden and the user will only have the option to select a specific request type.
 
 `app.request.raiseNew.limit`
 
-* Teh default setting is `OFF`
-* When set to `ON` only the `Raise New` option will be available. This removes the ability for a user to select a specific request type.
+* The default setting is `OFF`.
+* When set to `ON`, only the `Raise New` option will be available. This removes the ability for a user to select a specific request type.
 
 ## Request settings
 
@@ -275,7 +275,7 @@ The `Raise New` button can be configured to only show the Raise New option or ju
 
 ## Knowledge Center settings
 
-This feature allows agents and customers to be presented with relevant knowledge when using Intelligent Capture in the user app and the Customer and Employee Portals,respectively.
+This feature allows agents and customers to be presented with relevant knowledge when using Intelligent Capture in the user app and the Customer and Employee Portals, respectively.
 
 `guest.app.experimental.hornbillKnowledgeCentre`
 
@@ -288,7 +288,7 @@ This feature allows agents and customers to be presented with relevant knowledge
 
     `guest.app.knowledge.service`
   * The default setting for this is `OFF`.
-  * When this setting is `ON`, the relevant knowledge is shown when a user logs a new request in the Employee portal.
+  * When this setting is `ON`, the relevant knowledge is shown when a user logs a new request in the Employee Portal.
 
     `guest.app.knowledge.user`
   * The default setting for this is `OFF`.
@@ -319,7 +319,7 @@ This feature allows agents and customers to be presented with relevant knowledge
 
 These are the entities that can be expanded in the Explorer. The entities with `false` will have no icon to expand/collapse. If a new entity is added in the future, and this object is not updated with the new entity name, then its value will be set to the default value, which is `false` (i.e. the user will not be able to expand/collapse the nodes for that entity).
 
-The entities currently shown in the diagram are Asset, Colleagues, Contact, Attachment, Requests, Services.
+The entities currently shown in the diagram are Asset, Colleagues, Contact, Attachment, Requests, and Services.
 
 **Default settings:**
 
@@ -373,44 +373,48 @@ app.cm.explorer.items.inPolicy
 
 ## Connections settings
 
-Connections are users and contacts that have been associated with a request.  Compared to the main customer of a request, a connection has limited access that only allows them to either view or collaborate on the request. They cannot perform any actions that would progress the workflow.
+[Connections](/servicemanager-user-guide/service-portfolio/services/service-connections) are users and contacts that have been associated with a request. Compared to the main customer of a request, a connection has limited access that only allows them to either view or collaborate on the request. They cannot perform any actions that would progress the workflow.
 
 * **guest.app.requests.notification.emailTemplate.requestConnectionAdded**. The email template to be used when sending an email notification to the user or contact, letting them know that they have been added.
   * Default setting: RequestConnectionAddedNotification
     :::info
-    The RequestConnectionsAddedNotification is an [email template](/servicemanager-config/customize/email-templates) that is installed with Service Manager.
+    The RequestConnectionAddedNotification is an [email template](/servicemanager-config/customize/email-templates) that is installed with Service Manager.
     :::
 
-* **guest.app.requests.notification.notificationType.connectionsRecipient**. Set the default notification type to new connections when they are added to a request. This setting only sets the default value.  Users can change their personal notifications settings on their user profile and override this setting.
+* **guest.app.requests.notification.notificationType.connectionsRecipient**. Set the default notification type to new connections when they are added to a request. This setting only sets the default value. Users can change their personal notification settings on their user profile and override this setting.
   * Default: email-only
 
 * **guest.servicemanager.portal.request.canConnectionsViewAttachments**. Allow connections to view the attachments against a request. This only applies to [attachments that are visible to the customer](/servicemanager-user-guide/service-portfolio/requests/attachment-action#select-visibility).
+  * Default: OFF
 
-* **guest.ui.app.com.hornbill.servicemanager.operation.defaultVisibility.connections**' Default visibility for the request timeline entry that is recorded when adding connections to a request.
+* **guest.servicemanager.portal.request.canConnectionsAddAttachments**. Allow connections to add attachments to a request.
+  * Default: OFF
+
+* **guest.ui.app.com.hornbill.servicemanager.operation.defaultVisibility.connections**. Default visibility for the request timeline entry that is recorded when adding connections to a request.
   * Default: Customer
 
-#### Related features
+### Related features
 
 * [Connections action on a request](/servicemanager-user-guide/service-portfolio/requests/connection-action).
 * [Connections configuration on a service](/servicemanager-user-guide/service-portfolio/services/service-connections).
 * [Connections automation](/servicemanager-config/customize/workflows/request-connections-automation).
 
-## Notification Settings
+## Notification settings
 
-Service Manager provides the ability to compliment the Hornbill Platform notifications with application specific notifications for analysts. Notification options can be globally controlled and configured in Hornbill administration under ***Home > Service Manager > Settings***, or Service Manager analysts can be given the rights to configure their own notification preferences.
+Service Manager provides the ability to complement the Hornbill Platform notifications with application-specific notifications for analysts. Notification options can be globally controlled and configured in Hornbill administration under ***Home > Service Manager > Settings***, or Service Manager analysts can be given the rights to configure their own notification preferences.
 
-#### User Defined Notification Settings
+### User defined notification settings
 
-By Default global notification settings are applied, and this is detailed below.
+By default, global notification settings are applied, as detailed below.
 
-If preferred a Hornbill administrator can enable the **guest.app.requests.notification.allowUserDefinedNotificationType** setting, which will disable the global notification settings and each Service Manager analyst will be able to set their preferences from their Profile > Settings > Notification view.
+If preferred, a Hornbill administrator can enable the **guest.app.requests.notification.allowUserDefinedNotificationType** setting. This disables the global notification settings and allows each Service Manager analyst to set their preferences from their Profile > Settings > Notification view.
 
-* When enabling the user defined notifications, the current global notification settings will be applied to all Service Manager subscribers, and users will need to manage their own.
+* When enabling the user-defined notifications, the current global notification settings will be applied to all Service Manager subscribers, and users will need to manage their own.
 * If email notification options are chosen by users, all existing email templates defined for global notification settings will continue to be used.
 
-#### Email Notification Prerequisites
+### Email notification prerequisites
 
-If you plan on including emails as part of your notifications the following settings need to be configured first.
+If you plan on including emails as part of your notifications, the following settings need to be configured first.
 
 * **guest.app.requests.notification.emailMailbox**
 
@@ -418,43 +422,43 @@ It is necessary to specify the ID of the Hornbill Shared Mailbox (e.g. helpdesk)
 
 * **guest.app.requests.notification.emailDomain**
 
-This application setting must contain the domain from which the notifications will be sent. The domain specified must match an existing outbound mail route that you have configured in Hornbill
+This application setting must contain the domain from which the notifications will be sent. The domain specified must match an existing outbound mail route that you have configured in Hornbill.
 
 * **guest.app.requests.notification.emailPrefix**
 
-It is necessary to specify the email prefix to be used when sending application generated email notifications from the instance. Default value is **noreply**. This works in conjunction with **guest.app.requests.notification.emailDomain** and will represent the email address from which notifications will be sent.
+It is necessary to specify the email prefix to be used when sending application-generated email notifications from the instance. The default value is **noreply**. This works in conjunction with **guest.app.requests.notification.emailDomain** and will represent the email address from which notifications will be sent.
 
 * **guest.app.requests.notification.emailPrefixDisplayName**
 
 The sender's display name is "noreply" by default. To configure this, update this setting with the desired display name.
 
-Note: Email notifications for users on customer/service portal updates and approval emails are sent using a direct method, they do not use any mailbox. The originating email address for these emails is **guest.app.requests.notification.emailPrefix**@**guest.app.requests.notification.emailDomain** meaning the resulting email address must be correct and valid. All other notifications are sent via the mailbox using the one configured on **guest.app.requests.notification.emailMailbox**.
+Note: Email notifications for users on customer/service portal updates and approval emails are sent using a direct method; they do not use any mailbox. The originating email address for these emails is **guest.app.requests.notification.emailPrefix**@**guest.app.requests.notification.emailDomain**, meaning the resulting email address must be correct and valid. All other notifications are sent via the mailbox configured in **guest.app.requests.notification.emailMailbox**.
 
-#### Notification Types
+### Notification Types
 
 It is possible to choose different types of notification for each of the functional areas listed below.
 
 * **Email Only**
 
-Analysts will receive an email notification
+Analysts will receive an email notification.
 
 * **Hornbill Only**
 
-Analysts will receive a Hornbill notification accessible through the web and native mobile interfaces
+Analysts will receive a Hornbill notification accessible through the web and native mobile interfaces.
 
 * **Both**
 
-Analysts will receive both an email and Hornbill notification
+Analysts will receive both an email and a Hornbill notification.
 
 * **None**
 
-No notifications will be used (This is the default setting)
+No notifications will be used (this is the default setting).
 
-#### Notification Settings
+### Notification Type settings
 
-##### Assignment / Reassignment
+#### Assignment / Reassignment
 
-Use these settings to notify request owners and team members of request assignments
+Use these settings to notify request owners and team members of request assignments.
 
 * **Notification Type**
 
@@ -464,21 +468,21 @@ Notifications will be sent to the individual analyst when a request is assigned 
 
 * ***guest.app.requests.notification.notificationType.assignmentTeam***
 
-Notifications will be sent to all members of a team if a request is assigned to their team without an owner
+Notifications will be sent to all members of a team if a request is assigned to their team without an owner.
 
 * **Email Template Settings**
 
 * ***guest.app.requests.notification.emailTemplate.analystAssignment***
 
-Use this setting to specify the email template to use when *guest.app.requests.notification.notificationType.assignment* is set to use email notifications
+Use this setting to specify the email template to use when *guest.app.requests.notification.notificationType.assignment* is set to use email notifications.
 
-* ***gues t.app.requests.notification.emailTemplate.groupAs signme nt***
+* ***guest.app.requests.notification.emailTemplate.groupAssignment***
 
-Use this setting to specify the email template to use when *guest.app.requests.notification.notificationType.assignmentTeam* is set to use email notifications
+Use this setting to specify the email template to use when *guest.app.requests.notification.notificationType.assignmentTeam* is set to use email notifications.
 
-##### Canceled Request
+#### Canceled request
 
-Used these settings to notify request owners and team members of a canceled request
+Use these settings to notify request owners and team members of a canceled request.
 
 * ***guest.app.requests.notification.notificationType.cancel***
 
@@ -488,13 +492,13 @@ Notification type for the owner that a canceled request is assigned to
 
 Notification type for the team that a canceled request is assigned to, when there is no owner assigned
 
-##### Customer Feedback
+#### Customer feedback
 
-Use these settings to notify support staff that the feedback for a request has been submitted by the customer
+Use these settings to notify support staff that the feedback for a request has been submitted by the customer.
 
 * ***guest.app.requests.notification.notificationType.feedbackSubmitted***
 
-Set the notification type that is sent to the owner of the request
+Set the notification type that is sent to the owner of the request.
 
 * ***guest.app.requests.notification.notificationType.feedbackSubmittedTeam***
 
@@ -502,23 +506,23 @@ Set the notification type that is sent to the team, if there is no owner.
 
 * ***guest.app.requests.notification.emailTemplate.analystFeedbackSubmitted***
 
-Use this setting to specify the email template to use when *guest.app.requests.notification.notificationType.feedbackSubmitted* is set to use email notifications
+Use this setting to specify the email template to use when *guest.app.requests.notification.notificationType.feedbackSubmitted* is set to use email notifications.
 
 * ***guest.app.requests.notification.emailTemplate.teamFeedbackSubmitted***
 
-Use this setting to specify the email template to use when *guest.app.requests.notification.notificationType.feedbackSubmittedTeam* is set to use email notifications
+Use this setting to specify the email template to use when *guest.app.requests.notification.notificationType.feedbackSubmittedTeam* is set to use email notifications.
 
-#### Email Update
+#### Email update
 
-Used these settings to notify the request owner or team members when a request has been updated by an incoming email, either automatically using the Routing Rules, or manually.
+Use these settings to notify the request owner or team members when a request has been updated by an incoming email, either automatically using the Routing Rules, or manually.
 
 * ***guest.app.requests.notification.notificationType.emailUpdate***
 
-Notifications will be sent to the individual analyst if a request which is assigned to them is updated via email
+Notifications will be sent to the individual analyst if a request which is assigned to them is updated via email.
 
 * ***guest.app.requests.notification.notificationType.emailUpdateTeam***
 
-Notifications will be sent to all members of a team if a request which is assigned to them is updated via email
+Notifications will be sent to all members of a team if a request which is assigned to them is updated via email.
 
 #### Linked Request Resolved / Closed
 
@@ -550,9 +554,9 @@ Notifications will be sent to all members of a team if a new member is added to 
 
 Notifications will be sent to the individual members who are added to a request.
 
-#### Portal Update
+#### Portal update
 
-These settings will notify the request owner or team members when a customer updates a request using one of the portals
+These settings will notify the request owner or team members when a customer updates a request using one of the portals.
 
 * ***guest.app.requests.notification.notificationType.portalUpdate***
 
@@ -562,13 +566,13 @@ Notifications will be sent to the individual analyst if a customer updates a req
 
 Notifications will be sent to all members of a team if a customer updates a request via the Customer or Service portals.
 
-#### Email Notification Templates
+#### Email notification templates
 
 If using the Email Only or Both notification options for any of the functional areas, it is possible to configure the email templates which are sent. Default email templates are provided for each of the following functions:
 
 * **Resolve Linked Request Owner** (ResolutionNotification)
 * **Close Linked Request Owner** (ResolutionNotification)
-* **Resolve Linked Request Team'** (ResolutionTeamNotification)
+* **Resolve Linked Request Team** (ResolutionTeamNotification)
 * **Close Linked Request Team** (ResolutionTeamNotification)
 * **Analyst Email Update** (AnalystEmailUpdateNotification)
 * **Team Email Update** (TeamEmailUpdateNotification)
@@ -578,10 +582,10 @@ If using the Email Only or Both notification options for any of the functional a
 
 * It is possible to change the email template which is used for each different notification type by configuring a different email template for each setting.
 
-* If there is no email template option for a notification setting visible, then the email template is hard coded for example Cancel notifications.
+* If there is no email template option for a notification setting visible, then the email template is hard-coded (for example, Cancel notifications).
 
-* It is possible to edit the content of the above email templates if required from the administration console under **Home > System > Email > Templates > Service Manager > Requests**.
+* It is possible to edit the content of the above email templates, if required, from the administration console under **Home > System > Email > Templates > Service Manager > Requests**.
 
-#### Email Escalation Notifications
+#### Email escalation notifications
 
-In addition to the notification options described above, it is also possible to configure email notifications for escalation actions against Service Level Targets. The configuration for these is covered in the following section: **Service Level Escalation Notifications**
+In addition to the notification options described above, it is also possible to configure email notifications for escalation actions against Service Level Targets. The configuration for these is covered in the following section: **Service Level Escalation Notifications**.
