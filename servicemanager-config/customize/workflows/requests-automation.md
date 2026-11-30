@@ -431,52 +431,130 @@ Notices are displayed at the top of the request form while a workflow is suspend
 
 ## Update Request
 
-Use the Update Request node to automatically update the values of specific request attributes at any stage in the workflow.
+The Update Request automations provide a range of tasks for updating information held against an existing request. These tasks can be used to automate changes to request details, categorization, prioritization, status, service information and the request Timeline.
 
-### How to add a request update
+Using these automations helps maintain consistent request information throughout the lifecycle of a request and reduces the need for manual updates by analysts.
 
-1. Add a Hornbill Automation node to the workflow.
-1. Open the node’s settings by clicking on the cog icon.
-1. Under the `Scope` field select `Entity`.
-1. Under the `Type` field select `Update Request`.
-1. Under the `Task` field select an update task.
+### Configuring request updates
 
-![Update Request](/_books/servicemanager-config/customize/workflows/images/update-request.png)
+Add a Hornbill Automation node to your workflow and configure the following options:
 
-### Common options for tasks
+| Option | Value |
+| --- | --- |
+| Application | Service Manager |
+| Scope | Entity |
+| Entity Name | Requests |
+| Type | Update Request |
+| Task | Select the update task you want to perform. |
 
-Some options are common to all of the Update Request types.
+In most cases, the Request ID should be set to **Auto** to use the request associated with the running workflow.
 
-* **Request ID**. In almost all cases this should be set to `Auto`. The Request ID is a predefined input parameter that contains the Request ID of the request that the workflow is associated with.
+> **Tip:** To update a different request, use **Manual** to specify a known Request ID or **Variable** to use a Request ID obtained from an earlier workflow node.
 
-### Available update tasks
+Select the **Help** button within the Hornbill Automation node to view descriptions of the input and output parameters for the selected task.
 
-* **Logging Category**.
-* **Closure Category**.
-* **Update Customer**.
-* **Update Custom Fields**.
-* **Details**.
-* **External Reference**.
-* **First Time Fix**.
-* **Place On Hold**. This automation task will change the status of the request to On Hold.
-  * When a request is placed on hold, any active [service level timers](/servicemanager-config/customize/workflows/timer-automation) will be paused until the request is taken off hold.
-  * The **On Hold Period** option lets you set a specific number of years, months, days, hours, or minutes that the request will be on hold, unlike the **On Hold Until** option where you set a specific date and time. Only one of these should be used.
-  * The **On Hold Period Apply WTC** option works alongside the **On Hold Period** option. Setting this option to *Yes* will [calculate](/hornbill-how-to-guides/calculate-sla-timer#how-to-calculate-timer-targets) the total on hold period using only working hours from the default [working time calendar](/esp-config/customize/working-time-calendars). The default working time calendar is taken from the request's [SLA](/servicemanager-user-guide/service-portfolio/service-level-agreements/overview#details). If the request has no SLA, the working time calendar specified in the *[guest.app.timer.defaultCalendar](/servicemanager-config/advanced-tools-and-settings/application-settings)* setting is used.
-* **Impact**. This automation for updating the impact of a request uses the impact levels that are defined under the [Impact Assessments](/servicemanager-config/administration/assessment-levels#impact).  Within the Options section of the automation settings, Impact is a mandatory field.  This needs to be set to `Manual` and then an appropriate impact selected.
-* **Priority**. This automation for updating the priority of a request uses the priority levels that are defined under the [Priority Assessments](/servicemanager-config/administration/assessment-levels#priority).  Within the Options section of the automation settings, Priority is a mandatory field.  This needs to be set to `Manual` and then an appropriate priority selected.
-* **Resolution Text**.
-* **Risk**. This automation for updating the risk of a request uses the risk levels that are defined under the [Risk Assessments](/servicemanager-config/administration/assessment-levels#risk).  Within the Options section of the automation settings, Risk is a mandatory field.  This needs to be set to `Manual` and then an appropriate risk selected.
-* **Service**.
-* **Service Level**.
-* **Site**.
-* **Site (Customer's Site)**.
-* **Source**.
-* **Status**. Update the status to New, Open, On-hold, Resolved, Closed, or Canceled.  Setting a request to Canceled will also cancel the workflow and the workflow will not continue past this point.
-* **Timeline**.
-* **Urgency**. This workflow automation is used for updating the urgency of a request, using the urgency levels that are defined under the [Urgency Assessments](/servicemanager-config/administration/assessment-levels#urgency).  Within the **Options** section of the automation settings, **Urgency** is a mandatory field.  This needs to be set to `Manual` and then an appropriate urgency level selected.
+### Request update tasks
 
-    ![Update Urgency](/_books/servicemanager-config/customize/workflows/images/update-request-urgency.png)
+The available tasks are grouped below according to the information they update.
 
-  * When using this workflow automation, you can assess information stored in a request and automatically set the urgency level accordingly.
-  * When using this workflow automation, the urgency can be set without having to enable it in the assessment action or create an assessment questionnaire.
-  * When the urgency can only be set using workflow automation, it prevents users from manually changing it using the [Assessment Action](/servicemanager-user-guide/service-portfolio/requests/assessment-action#urgency) on a request.
+#### Categorization
+
+| Task | Description |
+| --- | --- |
+| Remove Request Category | Remove the existing request category. This task is deprecated. |
+| Remove Closure Category | Remove the existing closure category. |
+| Request Category | Set or change the category associated with a request. |
+| Closure Category | Set or change the category used to classify the outcome of a request. |
+
+Categorization can be automated to ensure that requests are classified consistently based on information collected during Intelligent Capture or decisions made within a workflow.
+
+For more information, see [Category action](/servicemanager-user-guide/service-portfolio/requests/category-action).
+
+#### Request details
+
+| Task | Description |
+| --- | --- |
+| Custom Fields | Update values held in the request's custom fields. |
+| Details | Update general request information, such as the summary and description. |
+| External Reference | Update the reference to a record held in an external system. |
+| Source | Update the recorded source of the request. |
+
+These tasks can be used to supplement or modify information collected during request logging, record information obtained from integrations, or store information generated during the workflow.
+
+For more information, see [Request details](/servicemanager-user-guide/service-portfolio/requests/request-details).
+
+#### Customer and location
+
+| Task | Description |
+| --- | --- |
+| Customer | Change the customer associated with the request. |
+| Site | Set or change the site associated with the request. |
+| Site (Customer's Site) | Update the request's site using the site associated with the customer. |
+
+These tasks can be used to ensure that the correct customer and location information is associated with a request, particularly when requests are raised on behalf of another user or generated through an automated process.
+
+#### Prioritization and assessment
+
+| Task | Description |
+| --- | --- |
+| Impact | Update the impact associated with the request. |
+| Priority | Set or change the priority of the request. |
+| Priority Matrix | Apply a priority matrix to determine the priority of the request. |
+| Risk | Update the risk associated with the request. |
+| Urgency | Update the urgency associated with the request. |
+
+These tasks can be used to apply consistent prioritization based on information collected during request logging, assessments or decisions made within the workflow.
+
+When using a priority matrix, consider whether the required assessment information has been established before applying the matrix.
+
+For more information, see [Priority Matrices](/servicemanager-config/administration/assessment-priority-matrices).
+
+#### Status and resolution
+
+| Task | Description |
+| --- | --- |
+| First Time Fix | Update whether the request has been recorded as a first time fix. |
+| Place On Hold | Place the request into an on-hold state. |
+| Resolution Text | Update the text describing the resolution of the request. |
+| Status | Update the status of the request. |
+
+These tasks can be used to manage the progression of a request through its lifecycle, including recording resolution information and managing periods when work on a request cannot continue.
+
+Placing a request on hold can affect service level timers. Consider the service's on-hold configuration when using this automation.
+
+Updating the Resolution Text and updating the Status are separate operations. Where both are required, include the appropriate tasks in the workflow.
+
+For more information, see [Request Overview](/servicemanager-user-guide/service-portfolio/requests/overview) and [Request Sub-statuses](/servicemanager-config/administration/request-sub-statuses).
+
+#### Service and service level
+
+| Task | Description |
+| --- | --- |
+| Service | Update the service associated with the request. |
+| Service Level | Update the service level associated with the request. |
+
+These tasks can be used to ensure that a request is associated with the appropriate service and service level as more information becomes available during the workflow.
+
+When changing a service or service level, consider the impact on service level management and the configuration associated with the selected service.
+
+#### Timeline updates
+
+| Task | Description |
+| --- | --- |
+| Timeline | Add an update to the request Timeline. |
+
+Use the Timeline task to record information about the progress of a workflow, the outcome of an automated action, or other information relevant to the request.
+
+Timeline updates can include fixed text and variables obtained from earlier workflow nodes.
+
+When configuring a Timeline update, consider the intended audience and select the appropriate visibility to control whether the information is available to the customer or restricted to the team working on the request.
+
+For more information, see [Overview of request actions](/servicemanager-user-guide/service-portfolio/requests/request-actions).
+
+### Common request update options
+
+Depending on the selected task, options may be available to control how an update is recorded in the request Timeline.
+
+* **System Timeline Update.** Controls whether a system-generated Timeline entry is added to record the update.
+* **Manual Timeline Update.** Allows you to provide your own text describing the update.
+* **Visibility.** Controls who can view the associated Timeline update.
