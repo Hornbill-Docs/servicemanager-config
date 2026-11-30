@@ -4,7 +4,7 @@
   "description": "Guidance around configuring and administering the Service Manager application",
   "publicSource": "https://github.com/Hornbill-Docs/servicemanager-config.git",
   "productFamily": "com.hornbill.servicemanager",
-  "version": "1.30.0",
+  "version": "1.31.0",
   "audience": [
     "public"
   ],
@@ -529,6 +529,10 @@
           {
             "text": "My Services",
             "link": "servicemanager-config/customer-portal/my-services"
+          },
+          {
+            "text": "Knowledge",
+            "link": "/servicemanager-config/customer-portal/knowledge"
           }
         ]
       }
