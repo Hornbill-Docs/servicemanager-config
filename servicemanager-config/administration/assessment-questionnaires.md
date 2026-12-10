@@ -5,6 +5,11 @@ layout: article-toc
 
 Assessment questionnaires are a collection of questions that can be created and presented in the Assessment tab of a request. Rather than having someone assume or apply their perception of the level, the questions can present criteria to make that decision.
 
+## Before you begin
+
+* Be familiar with the [Assessment Automation](/servicemanager-config/customize/workflows/requests-automation#assessment) workflow node. This is required to show a questionnaire on a request when a priority matrix is not used.
+* Understand how questionnaires can be used with a [priority matrix](/servicemanager-config/administration/assessment-priority-matrices).
+
 ## How To Access
 
 Assessment questionnaires are defined under the Service Manager configuration.
