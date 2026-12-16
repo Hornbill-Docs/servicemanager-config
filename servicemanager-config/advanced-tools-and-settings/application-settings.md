@@ -64,7 +64,7 @@ An email can be sent to a customer of a request when their request is either [pl
 
 ## Category settings
 
-`servicemanager.request.closureCategory.default.enabled`
+`servicemanager.request.closureCategory.default.required`
 
 * The default setting for this is **OFF**.
 * When this setting is **ON**, the resolution category is mandatory for all requests.
